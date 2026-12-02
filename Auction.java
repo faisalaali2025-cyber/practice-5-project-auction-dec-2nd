@@ -13,6 +13,8 @@ public class Auction
     private ArrayList<Lot> listOfLots;
     // The number that will be given to the next lot entered into this auction.
     private int nextLotNumber;
+    //to declare variable 
+    private ArrayList<Lot> lots;
 
     /**
      * Create a new auction.
@@ -42,6 +44,21 @@ public class Auction
             System.out.println(aLot.toString());
         }
     }
+    
+    
+    public void close(){
+        for (Lot lot : lots) {
+            Bid highest = lot.getHighestBid();
+            if (highest != null) {
+                System.out.println("Lot#" + lot.getNumber() + " sold to" 
+                                    + highest.getBidder().getName() + " for $ " +
+                                    highest.getValue());
+             }else{
+               System.out.println("Lot #" + lot.getNumber() + "had no bids.");
+    
+                                }
+            }
+        }
     
     /**
      * Make a bid for a lot.
